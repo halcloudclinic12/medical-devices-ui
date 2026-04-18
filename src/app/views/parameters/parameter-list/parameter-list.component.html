@@ -1,0 +1,65 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <c-row>
+          <c-col sm="5">
+            <strong>Parameters</strong>
+          </c-col>
+          <c-col class="d-none d-md-block" sm="7">
+            <button cButton class="float-end" color="primary" (click)="addParameter()">
+              <svg cIcon name="cilPlus"></svg>
+            </button>
+          </c-col>
+        </c-row>
+      </c-card-header>
+      <c-card-body>
+        <p class="text-body-secondary small" *ngIf="parametersFound">
+          Total parameters = <code><strong>{{totalParameters}}</strong></code>
+        </p>
+
+        <div class="mb-3">
+          <label cLabel for="name">Test name</label>
+          <c-col md="6">
+            <select class="form-control" cSelect name="test_name" [(ngModel)]="testName" (change)="onTestNameChange()">
+              <option value="" disabled selected>- Select -</option>
+              <option *ngFor="let test of tests" [value]="test.value">
+                {{test.label}}</option>
+            </select>
+          </c-col>
+        </div>
+
+        <table cTable *ngIf="filteredParametersFound">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Label</th>
+              <th scope="col">Unit</th>
+              <th scope="col">Created At</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let parameter of filteredParameters; let i = index">
+              <th scope="row">{{i+1}}</th>
+              <td><span>{{parameter.name}}</span></td>
+              <td><span>{{parameter.label}}</span></td>
+              <td><span>{{parameter.unit}}</span></td>
+              <td>{{ parameter.created_at | date:'dd-MMM-yyyy hh:mm a' }}</td>
+              <td>
+                <a title="View details" class="cursor" [routerLink]="['/parameters', 'view', parameter._id]">
+                  <svg cIcon name="cil-info" size="xl"></svg>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="text-body-secondary small" *ngIf="!filteredParametersFound">
+          No parameters found
+        </p>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

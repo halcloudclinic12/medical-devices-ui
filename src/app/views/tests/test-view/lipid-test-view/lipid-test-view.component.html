@@ -1,0 +1,41 @@
+<div *ngIf="test">
+  <br />
+
+  <c-row>
+    <c-col md="3" sm="6" xs="12">
+      <div class="test-item-box">
+        <div><strong>TC</strong></div>
+        <div>{{test.tc ?? '-'}}</div>
+        <div>{{test.tc_result ?? '-'}}</div>
+      </div>
+    </c-col>
+    <c-col md="3" sm="6" xs="12">
+      <div class="test-item-box">
+        <div><strong>TG</strong></div>
+        <div>{{test.tg ?? '-'}}</div>
+        <div>{{test.tg_result ?? '-'}}</div>
+      </div>
+    </c-col>
+    <c-col md="3" sm="6" xs="12">
+      <div class="test-item-box">
+        <div><strong>HDL</strong></div>
+        <div>{{test.hdl ?? '-'}}</div>
+        <div>{{test.hdl_result ?? '-'}}</div>
+      </div>
+    </c-col>
+    <c-col md="3" sm="6" xs="12">
+      <div class="test-item-box">
+        <div><strong>LDL</strong></div>
+        <div>{{test.ldl ?? '-'}}</div>
+        <div>{{test.ldl_result ?? '-'}}</div>
+      </div>
+    </c-col>
+    <c-col md="3" sm="6" xs="12">
+      <div class="test-item-box">
+        <div><strong>TC HDL</strong></div>
+        <div>{{test.tc_hdl ?? '-'}}</div>
+        <div>{{test.tc_hdl_result ?? '-'}}</div>
+      </div>
+    </c-col>
+  </c-row>
+</div>

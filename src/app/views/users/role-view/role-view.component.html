@@ -1,0 +1,95 @@
+<form cForm *ngIf="role">
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Role Detail</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showRoles()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="name">Role Name</label>
+          <input cFormControl id="name" type="text" [(ngModel)]="role.name" name="name" class="form-control w-100"
+            placeholder="Enter role name" [disabled]="!isEditing" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="">Active</label>
+          <div class="d-flex gap-3">
+            <div cFormCheck>
+              <input cFormCheckInput type="radio" name="is_active" [value]="true" [(ngModel)]="role.is_active" id="yes"
+                [disabled]="!isEditing" />
+              <label cFormCheckLabel for="yes">&nbsp; Yes</label>
+            </div>
+            <div cFormCheck>
+              <input cFormCheckInput type="radio" name="is_active" [value]="false" [(ngModel)]="role.is_active" id="no"
+                [disabled]="!isEditing" />
+              <label cFormCheckLabel for="no">&nbsp; No</label>
+            </div>
+          </div>
+        </c-col>
+      </c-row>
+
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <button *ngIf="!isEditing" cButton color="primary" (click)="toggleEdit()">Edit</button>
+          <div *ngIf="isEditing">
+            <button cButton color="success" (click)="update()">Update</button> &nbsp;&nbsp;
+            <button cButton color="danger" (click)="cancelEdit()">Cancel</button>
+          </div>
+          &nbsp;&nbsp;<span>{{messageUpdated}}</span>
+        </c-col>
+      </c-row>
+
+      <hr />
+
+      <h4>Permissions</h4>
+      <br />
+
+      <div>
+        <input class="form-control" pInputText (input)="applyFilter($event)" placeholder="Filter" />
+        <br />
+
+        <table cTable>
+          <thead>
+            <tr>
+              <th scope="col">Read</th>
+              <th scope="col">Write</th>
+              <th scope="col">Remove</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let permission of permissions; let i = index">
+              <td>{{ permission.display_text }}</td>
+              <td><input type="checkbox" (change)="updatePermission(permission, 'read')" [checked]="permission.read" />
+              </td>
+              <td><input type="checkbox" (change)="updatePermission(permission, 'write')"
+                  [checked]="permission.write" /></td>
+              <td><input type="checkbox" (change)="updatePermission(permission, 'remove')"
+                  [checked]="permission.remove" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

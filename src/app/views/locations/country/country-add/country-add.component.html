@@ -1,0 +1,46 @@
+<form cForm>
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Add New Country</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showCountries()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="name">Name</label>
+          <input cFormControl id="name" placeholder="" name="name" type="text" [(ngModel)]="country.name" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="code">Code</label>
+          <input cFormControl id="code" placeholder="" name="code" type="text" [(ngModel)]="country.code" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <button cButton color="success" (click)="saveCountry()">Save</button> &nbsp;&nbsp;
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

@@ -1,0 +1,77 @@
+<form cForm>
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Add New User</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showUsers()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="name">First Name</label>
+          <input cFormControl id="name" placeholder="" type="text" name="name" [(ngModel)]="user.first_name" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="name">Last Name</label>
+          <input cFormControl id="name" placeholder="" type="text" name="name" [(ngModel)]="user.last_name" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="code">Email</label>
+          <input cFormControl id="code" placeholder="" type="email" name="code" [(ngModel)]="user.email" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="code">Mobile</label>
+          <input cFormControl id="code" placeholder="" type="number" name="mobile" [(ngModel)]="user.mobile" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="gender">Gender</label>
+
+          <div class="d-flex align-items-center gap-4 mt-2">
+            <div cFormCheck class="d-inline-flex align-items-center">
+              <input cFormCheckInput type="radio" name="gender" value="Male" [(ngModel)]="user.gender" id="male"
+                class="me-2" />
+              <label cFormCheckLabel for="male" class="mb-0">Male</label>
+            </div>
+
+            <div cFormCheck class="d-inline-flex align-items-center">
+              <input cFormCheckInput type="radio" name="gender" value="Female" [(ngModel)]="user.gender" id="female"
+                class="me-2" />
+              <label cFormCheckLabel for="female" class="mb-0">Female</label>
+            </div>
+          </div>
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <button cButton color="success" (click)="saveUser()">Save</button> &nbsp;&nbsp;
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

@@ -1,0 +1,103 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <c-row>
+          <c-col sm="5">
+            <strong>Countries</strong>
+          </c-col>
+          <c-col class="d-none d-md-block" sm="7">
+            <button cButton class="float-end" color="primary" (click)="addCountry()">
+              <svg cIcon name="cilPlus"></svg>
+            </button>
+          </c-col>
+        </c-row>
+      </c-card-header>
+      <c-card-body>
+        <p class="text-body-secondary small" *ngIf="countriesFound">
+          Total countries = <code><strong>{{totalCountries}}</strong></code>
+        </p>
+        <c-row>
+          <c-col md="3">
+            <div class="mb-3">
+              <c-col md="12">
+                <select class="form-control" cSelect name="isActive" [(ngModel)]="isActive" (change)="loadCountries()">
+                  <option value=true selected>Active</option>
+                  <option value=false selected>Inactive</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+        <table cTable *ngIf="countriesFound">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Code</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let country of countries; let i = index">
+              <th scope="row">{{i+1}}</th>
+              <td>{{country.name}}</td>
+              <td>{{country.code}}</td>
+              <td>
+                <a title="View details" class="cursor" [routerLink]="['/dashboard', 'countries', 'view', country._id]">
+                  <svg cIcon name="cil-info" size="xl"></svg></a>
+                &nbsp;&nbsp;
+                <a *ngIf="country.is_active !== false" title="Delete" class="cursor text-danger"
+                  (click)="confirmDelete(country)"><svg cIcon name="cil-trash" size="xl"></svg></a>
+                <a *ngIf="country.is_active === false" title="Activate" class="cursor text-success"
+                  (click)="confirmActivate(country)"><svg cIcon name="cilPowerStandby" size="xl"></svg></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="text-body-secondary small" *ngIf="!countriesFound">
+          No countries found
+        </p>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
+
+<!-- Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmModal" [visible]="isConfirmModalVisible"
+  (visibleChange)="handleConfirmModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Delete</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to delete {{countryToDelete?.name || 'this country'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelDelete()">Cancel</button>
+    <button cButton color="danger" (click)="deleteCountry()">Delete</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Activate Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmActivateModal"
+  [visible]="isConfirmActivateModalVisible" (visibleChange)="handleConfirmActivateModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Activate</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to activate {{countryToActivate?.name || 'this country'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelActivate()">Cancel</button>
+    <button cButton color="success" (click)="activateCountry()">Activate</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Success/Error Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

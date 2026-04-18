@@ -1,0 +1,74 @@
+<div appIconInit></div>
+
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <strong>Patients</strong>
+      </c-card-header>
+      <c-card-body>
+        <c-row>
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel for="name">From date</label>
+              <c-col md="12">
+                <input type="date" name="filter.date_from" [(ngModel)]="filter.from_date" class="form-control" />
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel for="name">To date</label>
+              <c-col md="12">
+                <input type="date" name="filter.date_to" [(ngModel)]="filter.to_date" class="form-control" />
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Gender</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="gender" [(ngModel)]="filter.gender">
+                  <option value="" disabled selected>- Select -</option>
+                  <option value="male"> Male </option>
+                  <option value="female"> Female </option>
+                  <option value="other"> Other </option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Age group</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="city_id" [(ngModel)]="filter.age_group">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let ageGroup of ageGroups" [value]="ageGroup.key">
+                    {{ageGroup.value}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel>&nbsp;</label>
+              <c-col md="12">
+                <button cButton color="primary" class="btn btn-primary" type="button" (click)="loadDataSummary()">
+                  <svg cIcon name="cilSearch"></svg> Search
+                </button>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
+
+<app-dashboard-numbers [summaryData]="summaryData"></app-dashboard-numbers>
+
+<app-dashboard-traffic [summaryData]="summaryData" [filter]="filter"></app-dashboard-traffic>

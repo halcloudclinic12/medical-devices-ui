@@ -1,0 +1,13 @@
+<div *ngIf="test">
+  <br />
+
+  <c-row>
+    <c-col md="3" sm="6" xs="12">
+      <div class="test-item-box">
+        <div><strong>Hba1c</strong></div>
+        <div>{{test.hba1c ?? '-'}}</div>
+        <div>{{test.hba1c_result ?? '-'}}</div>
+      </div>
+    </c-col>
+  </c-row>
+</div>

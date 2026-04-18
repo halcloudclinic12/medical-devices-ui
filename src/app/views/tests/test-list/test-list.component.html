@@ -1,0 +1,137 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <strong>Recent Tests</strong>
+      </c-card-header>
+      <c-card-body>
+        <c-row>
+          <c-col md="3" *ngIf="!isCustomer">
+            <div class="mb-3">
+              <label cLabel for="name">Customers</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="customer_id" *ngIf="customersFound"
+                  (change)="loadCountries()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let customer of customers" [value]="customer._id">
+                    {{customer.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Country</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" *ngIf="countriesFound"
+                  (change)="loadStatesAndCities()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let country of countries" [value]="country._id">
+                    {{country.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">State</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id" (change)="loadCities()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let state of states" [value]="state._id">
+                    {{state.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Cities</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="city_id" [(ngModel)]="city_id">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let city of cities" [value]="city._id">
+                    {{city.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+
+        <c-row>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Test types</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="testType">
+                  <option value="" selected>- Select -</option>
+                  <option *ngFor="let testType of testTypes" [value]="testType" (change)="loadTests()">
+                    {{testType}}
+                  </option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label for="">&nbsp;</label>
+              <c-col md="12">
+                <button cButton color="primary" class="btn btn-primary form-control" type="button"
+                  (click)="loadTests()">
+                  <svg cIcon name="cilSearch"></svg> Search
+                </button>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+
+        <p class="text-body-secondary small">
+          Total tests = <code><strong>{{totalTests}}</strong></code>
+        </p>
+        <!-- ✅ Filter Input -->
+        <div *ngIf="testsFound" class="mb-3">
+          <table cTable>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Test</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Mobile</th>
+                <th scope="col">Date</th>
+                <th scope="col">&nbsp;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let test of tests; let i = index">
+                <th scope="row">{{i+1}}</th>
+                <td><span class='ucase'>{{test.test_type}}</span></td>
+                <td><span class='ucase'>{{test.patient_data?.name}}</span></td>
+                <td>{{test.patient_data?.mobile}}</td>
+                <td>{{test.created_at | date: 'dd-MMM-yyyy hh:mm a'}}</td>
+                <td>
+                  <a title="View details" class="cursor" [routerLink]="['/dashboard/tests', 'view', test._id]"
+                    [queryParams]="{ name: test.name }"><svg cIcon name="cil-info" size="xl"></svg></a>
+
+                  &nbsp;&nbsp;
+
+                  <a title="Download pdf" class="cursor" (click)="downloadPdf(test)"><svg cIcon
+                      name="cil-cloud-download" size="xl"></svg></a>
+
+                  &nbsp;&nbsp;
+
+                  <a title="Send test details" class="cursor" (click)="sendPdf(test)">
+                    <svg cIcon name="cil-external-link" size="xl"></svg>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

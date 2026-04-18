@@ -1,0 +1,125 @@
+<form cForm>
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Clinic Detail</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showClinics()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row>
+        <c-col md="4">
+          <div class="mb-3">
+            <label cLabel for="name">Country <span class="text-danger">*</span></label>
+            <c-col md="12">
+              <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" *ngIf="countriesFound"
+                (change)="loadStates()" [disabled]="!isEditing">
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let country of countries" [value]="country._id">
+                  {{country.name}}</option>
+              </select>
+            </c-col>
+          </div>
+        </c-col>
+        <c-col md="4">
+          <div class="mb-3">
+            <label cLabel for="name">State <span class="text-danger">*</span></label>
+            <c-col md="12">
+              <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id" (change)="loadCities()"
+                [disabled]="!isEditing">
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let state of states" [value]="state._id">
+                  {{state.name}}</option>
+              </select>
+            </c-col>
+          </div>
+        </c-col>
+        <c-col md="4">
+          <div class="mb-3">
+            <label cLabel for="name">City <span class="text-danger">*</span></label>
+            <c-col md="12">
+              <select class="form-control" cSelect name="city_id" [(ngModel)]="city_id" [disabled]="!isEditing">
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let city of cities" [value]="city._id">
+                  {{city.name}}</option>
+              </select>
+            </c-col>
+          </div>
+        </c-col>
+      </c-row>
+      <c-row>
+        <c-col xs="12">
+          <div class="mb-3">
+            <label cLabel for="name">Name <span class="text-danger">*</span></label>
+            <input cFormControl id="name" name="name" placeholder="" type="text" [(ngModel)]="clinic.name"
+              [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="clinic_id">Clinic Id <span class="text-danger">*</span></label>
+            <input cFormControl id="clinic_id" name="clinic_id" placeholder="" type="text"
+              [(ngModel)]="clinic.clinic_id" [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="email">Email</label>
+            <input cFormControl id="email" name="email" placeholder="" type="email" [(ngModel)]="clinic.email"
+              [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="email">Phone number</label>
+            <input cFormControl id="phone_number" name="phone_number" placeholder="" type="text"
+              [(ngModel)]="clinic.phone_number" [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="email">Password</label>
+            <input cFormControl id="phone_number" name="password" placeholder="" type="password"
+              [(ngModel)]="clinic.password" [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="address">Address</label>
+            <textarea rows="3" cFormControl id="address" name="address" placeholder="" type="text"
+              [(ngModel)]="clinic.address" [disabled]="!isEditing"></textarea>
+          </div>
+          <div class="mb-3">
+            <label cLabel>Active <span class="text-danger">*</span></label>
+            <div class="d-flex gap-3">
+              <div cFormCheck>
+                <input cFormCheckInput type="radio" name="is_active" [value]="true" [(ngModel)]="clinic.is_active"
+                  id="yes" [disabled]="!isEditing" />
+                <label cFormCheckLabel for="yes" class="inline">&nbsp; Yes</label>
+              </div>
+              <div cFormCheck>
+                <input cFormCheckInput type="radio" name="is_active" [value]="false" [(ngModel)]="clinic.is_active"
+                  id="no" [disabled]="!isEditing" />
+                <label cFormCheckLabel for="no" class="inline">&nbsp; No</label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <button *ngIf="!isEditing" cButton color="primary" (click)="toggleEdit()">Edit</button>
+            <div *ngIf="isEditing">
+              <button cButton color="success" (click)="updateClinic()">Update</button> &nbsp;&nbsp;
+              <button cButton color="danger" (click)="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

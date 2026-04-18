@@ -1,0 +1,128 @@
+<form cForm #clinicForm="ngForm" (ngSubmit)="saveClinic()" novalidate>
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Add New Clinic</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showClinics()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row>
+        <c-col md="4">
+          <div class="mb-3">
+            <label cLabel for="name">Country <span class="text-danger">*</span></label>
+            <c-col md="12" *ngIf="countriesFound">
+              <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" (change)="loadStates()"
+                #countryId="ngModel" required>
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let country of countries" [value]="country._id">
+                  {{country.name}}</option>
+              </select>
+              <div *ngIf="countryId.invalid && countryId.touched" class="text-danger">Country is required.</div>
+            </c-col>
+          </div>
+        </c-col>
+        <c-col md="4">
+          <div class="mb-3">
+            <label cLabel for="name">State <span class="text-danger">*</span></label>
+            <c-col md="12">
+              <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id" (change)="loadCities()"
+                #stateId="ngModel" required>
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let state of states" [value]="state._id">
+                  {{state.name}}</option>
+              </select>
+              <div *ngIf="stateId.invalid && stateId.touched" class="text-danger">State is required.</div>
+            </c-col>
+          </div>
+        </c-col>
+        <c-col md="4">
+          <div class="mb-3">
+            <label cLabel for="name">City <span class="text-danger">*</span></label>
+            <c-col md="12">
+              <select class="form-control" cSelect name="city_id" [(ngModel)]="city_id" (change)="selectCity()"
+                #cityId="ngModel" required>
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let city of cities" [value]="city._id">
+                  {{city.name}}</option>
+              </select>
+              <div *ngIf="cityId.invalid && cityId.touched" class="text-danger">City is required.</div>
+            </c-col>
+          </div>
+        </c-col>
+      </c-row>
+      <c-row>
+        <c-col xs="12">
+          <div class="mb-3">
+            <label cLabel for="name">Name <span class="text-danger">*</span></label>
+            <input cFormControl id="name" placeholder="" name="name" type="text" [(ngModel)]="clinic.name"
+              #name="ngModel" required />
+            <div *ngIf="name.invalid && name.touched" class="text-danger">Name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label cLabel for="clinic_id">Clinic Id <span class="text-danger">*</span></label>
+            <input cFormControl id="clinic_id" placeholder="" name="clinic_id" type="text"
+              [(ngModel)]="clinic.clinic_id" #clinicId="ngModel" required />
+            <div *ngIf="clinicId.invalid && clinicId.touched" class="text-danger">Clinic ID is required.</div>
+          </div>
+          <div class="mb-3">
+            <label cLabel for="name">Email</label>
+            <input cFormControl id="email" placeholder="" name="email" type="email" [(ngModel)]="clinic.email" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="name">Phone number</label>
+            <input cFormControl id="phone_number" placeholder="" name="phone_number" type="number"
+              [(ngModel)]="clinic.phone_number" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="name">Password <span class="text-danger">*</span></label>
+            <input cFormControl id="password" name="new-password" type="password" [(ngModel)]="clinic.password"
+              #password="ngModel" autocomplete="new-password" required />
+            <div *ngIf="password.invalid && password.touched" class="text-danger">Password is required.</div>
+          </div>
+          <div class="mb-3">
+            <label cLabel for="code">Address</label>
+            <textarea rows="4" cFormControl id="code" placeholder="" name="address"
+              [(ngModel)]="clinic.address"></textarea>
+          </div>
+          <div class="mb-3">
+            <label cLabel for="">Active <span class="text-danger">*</span></label>
+            <div class="d-flex gap-3">
+              <div cFormCheck>
+                <input cFormCheckInput type="radio" name="is_active" [value]="true" [(ngModel)]="clinic.is_active"
+                  id="yes" required #isActive="ngModel" />
+                <label cFormCheckLabel for="yes" class="inline">&nbsp; Yes</label>
+              </div>
+              <div cFormCheck>
+                <input cFormCheckInput type="radio" name="is_active" [value]="false" [(ngModel)]="clinic.is_active"
+                  id="no" />
+                <label cFormCheckLabel for="no" class="inline">&nbsp; No</label>
+              </div>
+            </div>
+            <div *ngIf="isActive.invalid && isActive.touched" class="text-danger">Please select active status.</div>
+            <div class="mb-3">
+              <button cButton color="success" type="submit" [disabled]="clinicForm.invalid">Save</button>
+            </div>
+          </div>
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

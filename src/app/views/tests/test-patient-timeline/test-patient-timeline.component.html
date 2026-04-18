@@ -1,0 +1,37 @@
+<c-row>
+  <c-col xs="12">
+    <div class="timeline" *ngIf="testsFound">
+      <div *ngFor="let test of tests; let i = index" class="timeline-item">
+
+        <!-- ✅ Vertical Line -->
+        <div class="timeline-line"></div>
+
+        <!-- ✅ Icon (Between Line & Box) -->
+        <div class="timeline-icon">
+          <svg cIcon name="cil-medical-cross"></svg>
+        </div>
+
+        <!-- ✅ Timeline Content (Box) -->
+        <div class="timeline-content">
+          <div class="timeline-date">
+            {{ test.created_at | date: 'dd-MMM-YYYY hh:mm a' }}
+          </div>
+          <h5 class="ucase">{{ test.test_type }}</h5>
+          <br />
+          <a title="View details" class="btn btn-sm btn-primary" (click)="showTestDetail(test)">
+            <svg cIcon name="cil-info"></svg> View Details
+          </a>
+
+          &nbsp;&nbsp;
+
+          <a title="Download Pdf" class="btn btn-sm btn-primary" (click)="downloadPdf(test)">
+            <svg cIcon name="cil-cloud-download"></svg> Download PDF
+          </a>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!testsFound">
+      No tests found for this patient.
+    </div>
+  </c-col>
+</c-row>

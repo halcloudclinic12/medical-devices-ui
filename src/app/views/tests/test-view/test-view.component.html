@@ -1,0 +1,61 @@
+<c-card class="mb-4" *ngIf="test">
+  <c-card-header>
+    <c-row>
+      <c-col md="6" sm="7">
+        <strong>{{test.test_type}} TEST</strong>
+        <br /><br />
+        <div>
+          <strong>Clinic :</strong> {{test.clinic_data.name}}
+
+          &nbsp; <a (click)="showModal()" class="cursor" title="View clinic information">
+            <svg cIcon name="cil-info" size="lg"></svg>
+          </a>
+        </div>
+        <span class="date">{{test.created_at | date: 'dd-MMM-yyyy hh:mm a'}}</span>
+      </c-col>
+      <c-col class="d-none d-md-block" md="6" sm="5">
+        <button cButton title="Download Pdf" class="float-end btn-title" color="primary"
+          (click)="downloadPdf(test)"><svg cIcon name="cil-cloud-download" size="xl"></svg>
+        </button>
+
+        <button cButton title="Back" class="float-end btn-title" color="primary" (click)="showTests()">
+          <svg cIcon name="cil-arrow-left"></svg>
+        </button>
+      </c-col>
+    </c-row>
+  </c-card-header>
+  <c-card-body *ngIf=" isBasicTest || isHba1cTest || isLipidTest">
+    <basic-test-view [test]="test" *ngIf="isBasicTest"></basic-test-view>
+    <hba1c-test-view [test]="test" *ngIf="isHba1cTest"></hba1c-test-view>
+    <lipid-test-view [test]="test" *ngIf="isLipidTest"></lipid-test-view>
+  </c-card-body>
+</c-card>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Clinic Information</h5>
+  </c-modal-header>
+  <c-modal-body *ngIf="clinic">
+    <table style="width:100%">
+      <tr>
+        <td style="width:30%"><strong>Clinic ID</strong></td>
+        <td style="width: 10%">:</td>
+        <td>&nbsp; {{clinic.clinic_id ?? '-'}}</td>
+      </tr>
+      <tr>
+        <td><strong>Name</strong></td>
+        <td style="width: 10%">:</td>
+        <td>&nbsp; {{clinic.name}}</td>
+      </tr>
+      <tr>
+        <td><strong>Address</strong></td>
+        <td style="width: 10%">:</td>
+        <td>&nbsp; {{clinic.address ?? '-'}}</td>
+      </tr>
+    </table>
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

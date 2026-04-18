@@ -1,0 +1,30 @@
+<c-row class="g-4" *ngIf="dataLoaded">
+  <c-col xl="3" md="6" sm="6">
+    <c-widget-stat-f [title]="'Patients'" color="primary" padding value="{{summaryNumbers.PATIENT.COUNT}}">
+      <ng-template cTemplateId="widgetIconTemplate">
+        <svg cIcon name="cilSettings" size="xl" width="24"></svg>
+      </ng-template>
+    </c-widget-stat-f>
+  </c-col>
+  <c-col xl="3" md="6" sm="6">
+    <c-widget-stat-f [title]="'Tests'" color="info" padding value="{{summaryNumbers.TEST.COUNT}}">
+      <ng-template cTemplateId="widgetIconTemplate">
+        <svg cIcon name="cilUser" size="xl" width="24"></svg>
+      </ng-template>
+    </c-widget-stat-f>
+  </c-col>
+  <c-col xl="3" md="6" sm="6">
+    <c-widget-stat-f [title]="'Customers'" color="warning" padding value="{{summaryNumbers.CUSTOMER.COUNT}}">
+      <ng-template cTemplateId="widgetIconTemplate">
+        <svg cIcon name="cilMoon" size="xl" width="24"></svg>
+      </ng-template>
+    </c-widget-stat-f>
+  </c-col>
+  <c-col xl="3" md="6" sm="6">
+    <c-widget-stat-f [title]="'Users'" color="danger" padding value="{{summaryNumbers.USER.COUNT}}">
+      <ng-template cTemplateId="widgetIconTemplate">
+        <svg cIcon name="cilBell" size="xl" width="24"></svg>
+      </ng-template>
+    </c-widget-stat-f>
+  </c-col>
+</c-row>

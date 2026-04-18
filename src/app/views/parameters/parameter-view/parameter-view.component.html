@@ -1,0 +1,174 @@
+<form cForm *ngIf="parameter">
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Parameter Detail</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showParameters()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row>
+        <c-col xs="12">
+          <div class="mb-3">
+            <label cLabel for="name">Test name</label>
+            <c-col md="6">
+              <select class="form-control" cSelect name="test_name" [(ngModel)]="parameter.test_name"
+                [disabled]="!isEditing">
+                <option value="" disabled selected>- Select -</option>
+                <option *ngFor="let test of tests" [value]="test.value">
+                  {{test.label}}</option>
+              </select>
+            </c-col>
+          </div>
+
+          <div class="mb-3">
+            <label cLabel for="name">Name</label>
+            <input cFormControl id="name" name="name" placeholder="" type="text" [(ngModel)]="parameter.name"
+              [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="code">Label</label>
+            <input cFormControl id="label" name="label" placeholder="" type="text" [(ngModel)]="parameter.label"
+              [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel for="code">Unit</label>
+            <input cFormControl id="unit" name="unit" placeholder="" type="text" [(ngModel)]="parameter.unit"
+              [disabled]="!isEditing" />
+          </div>
+          <div class="mb-3">
+            <label cLabel>Active</label>
+            <div class="d-flex gap-3">
+              <div cFormCheck>
+                <label cFormCheckLabel for="yes">
+                  <input cFormCheckInput type="radio" name="is_active" [value]="true" [(ngModel)]="parameter.is_active"
+                    id="yes" [disabled]="!isEditing" />
+                  &nbsp; Yes</label>
+              </div>
+              <div cFormCheck>
+                <label cFormCheckLabel for="no">
+                  <input cFormCheckInput type="radio" name="is_active" [value]="false" [(ngModel)]="parameter.is_active"
+                    id="no" [disabled]="!isEditing" />
+                  &nbsp; No</label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <button *ngIf="!isEditing" cButton color="primary" (click)="toggleEdit()">Edit</button>
+            <div *ngIf="isEditing">
+              <button cButton color="success" (click)="updateParameter()">Update</button> &nbsp;&nbsp;
+              <button cButton color="danger" (click)="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+        </c-col>
+      </c-row>
+
+      <c-card class="mb-4">
+        <c-card-header>
+          <c-row>
+            <c-col sm="5">
+              <strong>Ranges</strong>
+            </c-col>
+            <c-col class="d-none d-md-block" sm="7">
+              <button cButton class="float-end" color="primary" (click)="showParameterAdd()">
+                <svg cIcon name="cil-plus"></svg>
+              </button>
+            </c-col>
+          </c-row>
+        </c-card-header>
+        <c-card-body>
+          <div *ngIf="parameter.ranges && parameter.ranges.length > 0">
+            <table class="nested-table" style="width: 100%">
+              <thead>
+                <tr>
+                  <th>Min</th>
+                  <th>Max</th>
+                  <th>Label</th>
+                  <th>Sort Order</th>
+                  <th>&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let range of parameter.ranges">
+                  <td class="column-height">{{ range.min }}</td>
+                  <td>{{ range.max }}</td>
+                  <td>{{ range.label }}</td>
+                  <td>{{ range.sort_order }}</td>
+                  <td>
+                    <a title="Remove range value" class="cursor remove" (click)="removeRangeValue(range)">
+                      <svg cIcon name="cil-x" size="xl"></svg>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="!parameter.ranges || parameter.ranges.length == 0">No parameters added</div>
+        </c-card-body>
+      </c-card>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Add Parameter Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="addParameterModal"
+  [visible]="isAddParameterModalVisible" (visibleChange)="handleAddParameterModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Add Parameter Range</h5>
+  </c-modal-header>
+  <c-modal-body>
+    <form cForm>
+      <div class="mb-3">
+        <label cLabel for="label">Label</label>
+        <input cFormControl id="label" name="label" placeholder="" type="text" [(ngModel)]="range.label" />
+      </div>
+      <div class="mb-3">
+        <label cLabel for="description">Description</label>
+        <textarea rows="3" cFormControl id="description" name="description" [(ngModel)]="range.description"></textarea>
+      </div>
+
+      <!-- Minimum and Maximum in the same row -->
+      <c-row>
+        <c-col xs="12" md="6">
+          <div class="mb-3">
+            <label cLabel for="min">Minimum</label>
+            <input cFormControl id="min" name="min" placeholder="" type="text" [(ngModel)]="range.min" />
+          </div>
+        </c-col>
+        <c-col xs="12" md="6">
+          <div class="mb-3">
+            <label cLabel for="max">Maximum</label>
+            <input cFormControl id="max" name="max" placeholder="" type="text" [(ngModel)]="range.max" />
+          </div>
+        </c-col>
+      </c-row>
+
+      <div class="mb-3">
+        <label cLabel for="sort_order">Sort Order</label>
+        <input cFormControl id="sort_order" name="sort_order" placeholder="" type="number"
+          [(ngModel)]="range.sort_order" />
+      </div>
+    </form>
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="success" (click)="addParameter()">Save</button>
+    <button cButton color="secondary" (click)="closeAddParameterModal()">Cancel</button>
+  </c-modal-footer>
+</c-modal>

@@ -1,0 +1,158 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <c-row>
+          <c-col sm="5">
+            <strong>Clinics</strong>
+          </c-col>
+          <c-col class="d-none d-md-block" sm="7">
+            <button cButton class="float-end" color="primary" (click)="showCustomers()">
+              <svg cIcon name="cilArrowLeft"></svg>
+            </button>
+            <button cButton class="float-end" color="primary" (click)="addClinic()" style="margin-right: 10px;">
+              <svg cIcon name="cilPlus"></svg>
+            </button>
+          </c-col>
+        </c-row>
+      </c-card-header>
+      <c-card-body>
+        <p class="text-body-secondary small">
+          Total clinics = <code><strong>{{totalClinics}}</strong></code>
+        </p>
+
+        <c-row>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Country</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" *ngIf="countriesFound"
+                  (change)="loadStatesAndClinics()">
+                  <option value="" selected>- Select -</option>
+                  <option *ngFor="let country of countries" [value]="country._id">
+                    {{country.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">State</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id" (change)="loadCities()">
+                  <option value="" selected>- Select -</option>
+                  <option *ngFor="let state of states" [value]="state._id">
+                    {{state.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">City</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="city_id" [(ngModel)]="city_id" (change)="loadClinics()">
+                  <option value="" selected>- Select -</option>
+                  <option *ngFor="let city of cities" [value]="city._id">
+                    {{city.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">&nbsp;</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="isActive" [(ngModel)]="isActive" (change)="loadClinics()">
+                  <option value=true selected>Active</option>
+                  <option value=false selected>Inactive</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+
+        <table cTable *ngIf="clinicsFound">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Clinic Id</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Address</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let clinic of clinics; let i = index">
+              <th scope="row">{{i+1}}</th>
+              <td>{{clinic.name}}</td>
+              <td>{{clinic.clinic_id}}</td>
+              <td>{{clinic.phone_number ?? '-'}}</td>
+              <td>{{clinic.address ?? '-'}}</td>
+              <td>
+                <a title="View details" class="cursor" [routerLink]="['/dashboard/clinics', 'view', clinic._id]">
+                  <svg cIcon name="cil-info" size="xl"></svg></a>
+                &nbsp;&nbsp;
+                <a *ngIf="clinic.is_active !== false" title="Delete" class="cursor text-danger"
+                  (click)="confirmDelete(clinic)"><svg cIcon name="cil-trash" size="xl"></svg></a>
+                <a *ngIf="clinic.is_active === false" title="Activate" class="cursor text-success"
+                  (click)="confirmActivate(clinic)"><svg cIcon name="cilPowerStandby" size="xl"></svg></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="text-body-secondary small" *ngIf="!clinicsFound">
+          No clinics found
+        </p>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
+
+<!-- Confirmation Modal -->
+<c-modal #confirmModal [visible]="isConfirmModalVisible" (visibleChange)="handleConfirmModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Delete</h5>
+  </c-modal-header>
+  <c-modal-body>
+    Are you sure you want to delete this clinic? This will set it as inactive.
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelDelete()">
+      Cancel
+    </button>
+    <button cButton color="danger" (click)="deleteClinic()">
+      Delete
+    </button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Activate Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmActivateModal"
+  [visible]="isConfirmActivateModalVisible" (visibleChange)="handleConfirmActivateModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Activate</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to activate {{clinicToActivate?.name || 'this clinic'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelActivate()">Cancel</button>
+    <button cButton color="success" (click)="activateClinic()">Activate</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Result Modal -->
+<c-modal #resultModal [visible]="isModalVisible" (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>
+    {{modalBody}}
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="primary" (click)="closeModal()">
+      OK
+    </button>
+  </c-modal-footer>
+</c-modal>

@@ -1,0 +1,15 @@
+.privacy-policy {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.privacy-policy h1, .privacy-policy h2 {
+  color: #2c3e50;
+}
+.privacy-policy p {
+  color: #444;
+  line-height: 1.6;
+}

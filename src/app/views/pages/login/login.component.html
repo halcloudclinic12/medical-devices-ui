@@ -1,0 +1,18 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2 class="login-title">Login</h2>
+    <form cForm>
+      <div class="input-group">
+        <label>Username</label>
+        <input name="username" autoComplete="username" [(ngModel)]="data.username" placeholder="Username" />
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input name="password" type="password" autoComplete="current-password" [(ngModel)]="data.password" placeholder="Password" />
+      </div>
+      <button class="login-btn" (click)="checkLogin()">Login</button>
+      <p class="forgot-password"><a href="#">Forgot password?</a></p>
+      <p class="login-msg">{{ message }}</p>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <c-row>
+          <c-col sm="5">
+            <strong>Users</strong>
+          </c-col>
+          <c-col class="d-none d-md-block" sm="7">
+            <button cButton class="float-end" color="primary" (click)="addUser()">
+              <svg cIcon name="cilPlus"></svg>
+            </button>
+          </c-col>
+        </c-row>
+      </c-card-header>
+      <c-card-body>
+        <p class="text-body-secondary small">
+          Total users = <code><strong>{{totalUsers}}</strong></code>
+        </p>
+        <table cTable *ngIf="usersFound">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Mobile</th>
+              <th scope="col">Role</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users; let i = index">
+              <th scope="row">{{i+1}}</th>
+              <td>{{user.name}}</td>
+              <td>{{user.email}}</td>
+              <td>{{user.mobile}}</td>
+              <td>{{user.role?.name ?? '-'}}</td>
+              <td>
+                <a title="View details" class="cursor" [routerLink]="['/dashboard/users', 'view', user._id]">
+                  <svg cIcon name="cil-info" size="xl"></svg>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="!usersFound">No users found</div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

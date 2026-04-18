@@ -1,0 +1,94 @@
+.ucase {
+  text-transform: capitalize;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 20px;
+  padding-left: 0px; // Keeps spacing from the left
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+
+    @media (max-width: 768px) {
+      flex-direction: row;
+      align-items: flex-start;
+      padding-left: 10px;
+    }
+
+    // ✅ Vertical Line
+    .timeline-line {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: #007bff;
+      height: 100%;
+    }
+
+    // ✅ Timeline Icon (Centered)
+    .timeline-icon {
+      z-index: 1;
+      background: #007bff;
+      color: #fff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 2px; // Places icon properly on desktop
+      top: 50%;
+      transform: translateY(-50%);
+
+      @media (max-width: 768px) {
+        left: 2px; // Moves icon slightly left on mobile
+      }
+    }
+
+    // ✅ Timeline Content (Box) - Takes Full Width in Mobile
+    .timeline-content {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 5px;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+      margin-left: 60px; // ✅ Ensures spacing between icon and box
+      border: 1px solid #007bff;
+      border-left: 3px solid #007bff;
+      flex-grow: 1;
+      width: 100%;
+
+      @media (max-width: 768px) {
+        width: calc(100% - 60px); // ✅ Ensures full width on mobile
+        margin-left: 40px;
+      }
+
+      .timeline-date {
+        font-weight: bold;
+        color: #555;
+        margin-bottom: 5px;
+      }
+
+      h5 {
+        margin: 0;
+        color: #007bff;
+        font-size: 16px;
+      }
+
+      p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .btn {
+        margin-top: 5px;
+      }
+    }
+  }
+}

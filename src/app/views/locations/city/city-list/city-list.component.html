@@ -1,0 +1,131 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <c-row>
+          <c-col sm="5">
+            <strong>Cities</strong>
+          </c-col>
+          <c-col class="d-none d-md-block" sm="7">
+            <button cButton class="float-end" color="primary" (click)="addCity()">
+              <svg cIcon name="cilPlus"></svg>
+            </button>
+          </c-col>
+        </c-row>
+      </c-card-header>
+      <c-card-body>
+        <p class="text-body-secondary small">
+          Total cities = <code><strong>{{totalCities}}</strong></code>
+        </p>
+
+        <c-row>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Country</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" *ngIf="countriesFound"
+                  (change)="loadStatesAndCities()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let country of countries" [value]="country._id">
+                    {{country.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">State</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id" (change)="loadCities()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let state of states" [value]="state._id">
+                    {{state.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Is Active</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="isActive" [(ngModel)]="isActive" (change)="loadCities()">
+                  <option value=true selected>Active</option>
+                  <option value=false selected>Inactive</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+
+        <table cTable *ngIf="citiesFound">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Code</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let city of cities; let i = index">
+              <th scope="row">{{i+1}}</th>
+              <td>{{city.name}}</td>
+              <td>{{city.code}}</td>
+              <td>
+                <a title="View details" class="cursor" [routerLink]="['/dashboard', 'cities', 'view', city._id]">
+                  <svg cIcon name="cil-info" size="xl"></svg></a>
+                &nbsp;&nbsp;
+                <a *ngIf="city.is_active !== false" title="Delete" class="cursor text-danger"
+                  (click)="confirmDelete(city)"><svg cIcon name="cil-trash" size="xl"></svg></a>
+                <a *ngIf="city.is_active === false" title="Activate" class="cursor text-success"
+                  (click)="confirmActivate(city)"><svg cIcon name="cilPowerStandby" size="xl"></svg></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="text-body-secondary small" *ngIf="!citiesFound">
+          No cities found
+        </p>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
+
+<!-- Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmModal" [visible]="isConfirmModalVisible"
+  (visibleChange)="handleConfirmModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Delete</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to delete {{cityToDelete?.name || 'this city'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelDelete()">Cancel</button>
+    <button cButton color="danger" (click)="deleteCity()">Delete</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Activate Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmActivateModal"
+  [visible]="isConfirmActivateModalVisible" (visibleChange)="handleConfirmActivateModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Activate</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to activate {{cityToActivate?.name || 'this city'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelActivate()">Cancel</button>
+    <button cButton color="success" (click)="activateCity()">Activate</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Success/Error Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

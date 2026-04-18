@@ -1,0 +1,149 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <c-row>
+          <c-col sm="5">
+            <strong>Customers</strong>
+          </c-col>
+          <c-col class="d-none d-md-block" sm="7">
+            <button cButton class="float-end" color="primary" (click)="addCustomer()">
+              <svg cIcon name="cilPlus"></svg>
+            </button>
+          </c-col>
+        </c-row>
+      </c-card-header>
+      <c-card-body>
+        <c-row class="mb-3">
+          <c-col md="6">
+            <input type="text" class="form-control" placeholder="Search by name, email, or mobile..."
+              [(ngModel)]="searchQuery" (input)="onSearchChange()" />
+          </c-col>
+          <c-col md="3">
+            <select class="form-control" [(ngModel)]="isActive" (change)="loadCustomers()">
+              <option [value]="true">Active</option>
+              <option [value]="false">Inactive</option>
+            </select>
+          </c-col>
+        </c-row>
+        <p class="text-body-secondary small">
+          Total customers = <code><strong>{{totalCustomers}}</strong></code>
+          <span *ngIf="searchQuery.trim()"> | Filtered =
+            <code><strong>{{filteredCustomers.length}}</strong></code></span>
+          <span *ngIf="filteredCustomers.length > pageSize"> | Page {{currentPage}} of {{totalPages}}</span>
+        </p>
+        <table cTable hover *ngIf="customersFound && filteredCustomers.length > 0">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col" class="cursor" (click)="sortBy('name')">
+                Name
+                <span *ngIf="sortColumn === 'name'">
+                  <svg cIcon [name]="sortDirection === 'asc' ? 'cilArrowTop' : 'cilArrowBottom'" size="sm"></svg>
+                </span>
+              </th>
+              <th scope="col" class="cursor" (click)="sortBy('email')">
+                Email
+                <span *ngIf="sortColumn === 'email'">
+                  <svg cIcon [name]="sortDirection === 'asc' ? 'cilArrowTop' : 'cilArrowBottom'" size="sm"></svg>
+                </span>
+              </th>
+              <th scope="col" class="cursor" (click)="sortBy('mobile')">
+                Mobile
+                <span *ngIf="sortColumn === 'mobile'">
+                  <svg cIcon [name]="sortDirection === 'asc' ? 'cilArrowTop' : 'cilArrowBottom'" size="sm"></svg>
+                </span>
+              </th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let customer of paginatedCustomers; let i = index">
+              <th scope="row">{{(currentPage - 1) * pageSize + i + 1}}</th>
+              <td>{{customer.name}}</td>
+              <td>{{customer.email}}</td>
+              <td>{{customer.mobile}}</td>
+              <td>
+                <a title="View details" class="cursor"
+                  [routerLink]="['/dashboard/customers', 'view', customer._id]"><svg cIcon name="cil-info"
+                    size="xl"></svg></a>
+                &nbsp;&nbsp;
+                <a title="Clinics" class="cursor" (click)="showClinics(customer)"><svg cIcon name="cil-hospital"
+                    size="xl"></svg></a>
+                &nbsp;&nbsp;
+                <a *ngIf="customer.is_active !== false" title="Delete" class="cursor text-danger"
+                  (click)="confirmDelete(customer)"><svg cIcon name="cil-trash" size="xl"></svg></a>
+                <a *ngIf="customer.is_active === false" title="Activate" class="cursor text-success"
+                  (click)="confirmActivate(customer)"><svg cIcon name="cilPowerStandby" size="xl"></svg></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Pagination Controls -->
+        <div *ngIf="customersFound && totalPages > 1" class="d-flex justify-content-between align-items-center mt-3">
+          <div class="text-muted">
+            Showing {{(currentPage - 1) * pageSize + 1}} to {{Math.min(currentPage * pageSize,
+            filteredCustomers.length)}} of {{filteredCustomers.length}} entries
+          </div>
+          <nav aria-label="Customer pagination">
+            <ul class="pagination mb-0">
+              <li class="page-item" [class.disabled]="currentPage === 1">
+                <a class="page-link cursor" (click)="previousPage()" tabindex="-1">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of getPageNumbers()" [class.active]="page === currentPage">
+                <a class="page-link cursor" (click)="goToPage(page)">{{page}}</a>
+              </li>
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <a class="page-link cursor" (click)="nextPage()">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div *ngIf="!customersFound">No customers added</div>
+        <div *ngIf="customersFound && filteredCustomers.length === 0">
+          No customers match your search.
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
+
+<!-- Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmModal" [visible]="isConfirmModalVisible"
+  (visibleChange)="handleConfirmModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Delete</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to delete {{customerToDelete?.name || 'this customer'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelDelete()">Cancel</button>
+    <button cButton color="danger" (click)="deleteCustomer()">Delete</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Activate Confirmation Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="confirmActivateModal"
+  [visible]="isConfirmActivateModalVisible" (visibleChange)="handleConfirmActivateModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Activate</h5>
+  </c-modal-header>
+  <c-modal-body>Are you sure you want to activate {{customerToActivate?.name || 'this customer'}}?</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="cancelActivate()">Cancel</button>
+    <button cButton color="success" (click)="activateCustomer()">Activate</button>
+  </c-modal-footer>
+</c-modal>
+
+<!-- Success/Error Modal -->
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

@@ -1,0 +1,18 @@
+.cursor {
+    cursor: pointer;
+    user-select: none;
+}
+
+th.cursor:hover {
+    background-color: #f0f0f0;
+}
+
+.pagination {
+    .page-link.cursor {
+        cursor: pointer;
+    }
+
+    .page-item.disabled .page-link {
+        cursor: not-allowed;
+    }
+}

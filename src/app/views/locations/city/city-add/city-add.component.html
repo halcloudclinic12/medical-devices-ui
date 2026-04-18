@@ -1,0 +1,69 @@
+<form cForm>
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>Add New City</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showCities()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row class="mb-3">
+        <c-col md="4">
+          <label cLabel for="name">Country</label>
+          <div>
+            <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" *ngIf="countriesFound"
+              (change)="loadStates()">
+              <option value="" disabled selected>- Select -</option>
+              <option *ngFor="let country of countries" [value]="country._id">
+                {{country.name}}</option>
+            </select>
+          </div>
+        </c-col>
+        <c-col md="4">
+          <label cLabel for="name">State</label>
+          <div>
+            <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id">
+              <option value="" disabled selected>- Select -</option>
+              <option *ngFor="let state of states" [value]="state._id">
+                {{state.name}}</option>
+            </select>
+          </div>
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="name">Name</label>
+          <input cFormControl id="name" placeholder="" type="text" name="name" [(ngModel)]="city.name" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="code">Code</label>
+          <input cFormControl id="code" placeholder="" type="text" name="code" [(ngModel)]="city.code" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <button cButton color="success" (click)="saveCity()">Save</button> &nbsp;&nbsp;
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

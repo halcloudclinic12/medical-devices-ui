@@ -1,0 +1,94 @@
+<form cForm>
+  <c-card class="mb-4">
+    <c-card-header>
+      <c-row>
+        <c-col sm="5">
+          <strong>User Detail</strong>
+        </c-col>
+        <c-col class="d-none d-md-block" sm="7">
+          <button cButton class="float-end" color="primary" (click)="showUsers()">
+            <svg cIcon name="cilArrowLeft"></svg>
+          </button>
+        </c-col>
+      </c-row>
+    </c-card-header>
+    <c-card-body>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="first_name">First name</label>
+          <input cFormControl id="first_name" placeholder="" name="first_name" type="text" [(ngModel)]="user.first_name"
+            [disabled]="!isEditing" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="last_name">Last name</label>
+          <input cFormControl id="last_name" placeholder="" name="last_name" type="text" [(ngModel)]="user.last_name"
+            [disabled]="!isEditing" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="mobile">Mobile</label>
+          <input cFormControl id="mobile" placeholder="" name="mobile" type="number" [(ngModel)]="user.mobile"
+            [disabled]="!isEditing" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="email">Email</label>
+          <input cFormControl id="email" placeholder="" name="email" type="email" [(ngModel)]="user.email"
+            [disabled]="!isEditing" />
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="gender">Gender</label>
+
+          <div class="d-flex align-items-center gap-4 mt-2">
+            <div cFormCheck class="d-inline-flex align-items-center">
+              <input cFormCheckInput type="radio" name="gender" value="Male" [(ngModel)]="user.gender" id="male"
+                [disabled]="!isEditing" class="me-2" />
+              <label cFormCheckLabel for="male" class="mb-0">Male</label>
+            </div>
+
+            <div cFormCheck class="d-inline-flex align-items-center">
+              <input cFormCheckInput type="radio" name="gender" value="Female" [(ngModel)]="user.gender" id="female"
+                [disabled]="!isEditing" class="me-2" />
+              <label cFormCheckLabel for="female" class="mb-0">Female</label>
+            </div>
+          </div>
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <label cLabel for="date_of_birth">Date of Birth</label>
+          <div>
+            <input cFormControl id="date_of_birth" type="date" [(ngModel)]="user.date_of_birth" name="date_of_birth"
+              class="form-control" [disabled]="!isEditing" />
+          </div>
+        </c-col>
+      </c-row>
+      <c-row class="mb-3">
+        <c-col md="6" xs="12">
+          <button *ngIf="!isEditing" cButton color="primary" (click)="toggleEdit()">Edit</button>
+          <div *ngIf="isEditing">
+            <button cButton color="success" (click)="updateUser()">Update</button> &nbsp;&nbsp;
+            <button cButton color="danger" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+</form>
+
+<c-modal [keyboard]="false" [transition]="false" backdrop="static" id="modalStatic" [visible]="isModalVisible"
+  (visibleChange)="handleModalToggle($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{modalTitle}}</h5>
+  </c-modal-header>
+  <c-modal-body>{{modalBody}}</c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="closeModal()">Close</button>
+  </c-modal-footer>
+</c-modal>

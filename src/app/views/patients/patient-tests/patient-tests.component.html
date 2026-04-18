@@ -1,0 +1,42 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <strong>Tests</strong>
+      </c-card-header>
+      <c-card-body>
+        <p class="text-body-secondary small">
+          Total tests = <code><strong>{{totalTests}}</strong></code>
+        </p>
+        <select cFormControl class="form-select w-auto" [(ngModel)]="selectedTestType" (change)="filterTests()">
+          <option value="">All Tests</option>
+          <option *ngFor="let type of uniqueTestTypes" [value]="type">{{ type | uppercase }}</option>
+        </select>
+        <br />
+
+        <table cTable>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Type</th>
+              <th scope="col">Date</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let test of filteredTests; let i = index">
+              <th scope="row">{{i+1}}</th>
+              <td>{{test.name | uppercase}}</td>
+              <td>{{test.created_at | date: 'dd-MMM-yyyy HH:mm a'}}</td>
+              <td>
+                <span class="cursor">
+                  <svg cIcon class="me-2" name="cilSearch"></svg>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

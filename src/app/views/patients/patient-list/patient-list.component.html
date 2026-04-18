@@ -1,0 +1,231 @@
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-header>
+        <strong>Patients</strong>
+      </c-card-header>
+      <c-card-body>
+        <c-row>
+          <c-col md="3" *ngIf="!isCustomer">
+            <div class="mb-3">
+              <label cLabel for="name">Customers</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="customer_id" *ngIf="customersFound">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let customer of customers" [value]="customer._id">
+                    {{customer.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Country</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="country_id" [(ngModel)]="country_id" *ngIf="countriesFound"
+                  (change)="loadStatesAndCities()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let country of countries" [value]="country._id">
+                    {{country.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">State</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="state_id" [(ngModel)]="state_id" (change)="loadCities()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let state of states" [value]="state._id">
+                    {{state.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Cities</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="city_id" [(ngModel)]="city_id" (change)="loadClinics()">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let city of cities" [value]="city._id">
+                    {{city.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+
+        <c-row>
+          <c-col md="3">
+            <div class="mb-3">
+              <label cLabel for="name">Clinics</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="clinic_id" [(ngModel)]="clinic_id">
+                  <option value="" disabled selected>- Select -</option>
+                  <option *ngFor="let clinic of clinics" [value]="clinic._id">
+                    {{clinic.name}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel for="gender">Gender</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="gender" [(ngModel)]="gender">
+                  <option value="">- All -</option>
+                  <option *ngFor="let g of genders" [value]="g.value">
+                    {{g.label}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel for="age_group">Age Group</label>
+              <c-col md="12">
+                <select class="form-control" cSelect name="age_group" [(ngModel)]="age_group">
+                  <option value="">- All -</option>
+                  <option *ngFor="let ag of ageGroups" [value]="ag.value">
+                    {{ag.label}}</option>
+                </select>
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel for="start_date">Start Date</label>
+              <c-col md="12">
+                <input class="form-control" type="date" name="start_date" [(ngModel)]="start_date" />
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel for="end_date">End Date</label>
+              <c-col md="12">
+                <input class="form-control" type="date" name="end_date" [(ngModel)]="end_date" />
+              </c-col>
+            </div>
+          </c-col>
+
+          <c-col md="2">
+            <div class="mb-3">
+              <label cLabel>&nbsp;</label>
+              <c-col md="12">
+                <button cButton color="primary" class="btn btn-primary form-control" type="button"
+                  (click)="loadPatients()">
+                  <svg cIcon name="cilSearch"></svg> Search
+                </button>
+              </c-col>
+            </div>
+          </c-col>
+        </c-row>
+
+        <div>
+          <div class="mb-3">
+            <input cFormControl type="text" [(ngModel)]="searchQuery" placeholder="Search..." class="form-control"
+              (keyup)="handleSearchEnter($event)" />
+          </div>
+          <p class="text-body-secondary small">
+            <strong>{{message}}</strong> <code><strong>{{totalPatients}}</strong></code>
+          </p>
+
+          <!-- Pagination Controls - Top -->
+          <div *ngIf="patientsFound">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <label class="me-2" style="display: inline-block;">Show</label>
+                <select class="form-select form-select-sm d-inline-block w-auto" [(ngModel)]="pageSize"
+                  (change)="onPageSizeChange()">
+                  <option *ngFor="let size of pageSizeOptions" [value]="size">{{size}}</option>
+                </select>
+                <span class="ms-2">entries</span>
+              </div>
+              <div>
+                <span class="text-muted">Showing {{((currentPage - 1) * pageSize) + 1}} to {{Math.min(currentPage *
+                  pageSize, patients.length)}} of {{patients.length}} entries</span>
+              </div>
+            </div>
+
+            <table cTable>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col" (click)="sortByColumn('name')" style="cursor: pointer;">
+                    Name
+                    <span *ngIf="sortColumn === 'name'">
+                      <span *ngIf="sortDirection === 'asc'">▲</span>
+                      <span *ngIf="sortDirection === 'desc'">▼</span>
+                    </span>
+                  </th>
+                  <th scope="col" (click)="sortByColumn('gender')" style="cursor: pointer;">
+                    Gender
+                    <span *ngIf="sortColumn === 'gender'">
+                      <span *ngIf="sortDirection === 'asc'">▲</span>
+                      <span *ngIf="sortDirection === 'desc'">▼</span>
+                    </span>
+                  </th>
+                  <th scope="col">Mobile</th>
+                  <th scope="col" (click)="sortByColumn('created_at')" style="cursor: pointer;">
+                    Date
+                    <span *ngIf="sortColumn === 'created_at'">
+                      <span *ngIf="sortDirection === 'asc'">▲</span>
+                      <span *ngIf="sortDirection === 'desc'">▼</span>
+                    </span>
+                  </th>
+                  <th scope="col">&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let patient of paginatedPatients; let i = index">
+                  <th scope="row">{{((currentPage - 1) * pageSize) + i + 1}}</th>
+                  <td>{{patient.name}}</td>
+                  <td>{{patient.gender}}</td>
+                  <td>{{patient.mobile ?? '-'}}</td>
+                  <td>{{patient.created_at | date: 'dd-MMM-yyyy hh:mm a'}}</td>
+                  <td>
+                    <a title="View details" class="cursor" (click)="viewPatient(patient._id)">
+                      <svg cIcon name="cil-info" size="xl"></svg>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Pagination Controls - Bottom -->
+            <div class="d-flex justify-content-center mt-3">
+              <nav>
+                <ul class="pagination">
+                  <li class="page-item" [class.disabled]="currentPage === 1">
+                    <a class="page-link" (click)="currentPage > 1 && onPageChange(currentPage - 1)"
+                      style="cursor: pointer;">Previous</a>
+                  </li>
+                  <li class="page-item" *ngFor="let page of pages" [class.active]="page === currentPage">
+                    <a class="page-link" (click)="onPageChange(page)" style="cursor: pointer;">{{page}}</a>
+                  </li>
+                  <li class="page-item" [class.disabled]="currentPage === totalPages">
+                    <a class="page-link" (click)="currentPage < totalPages && onPageChange(currentPage + 1)"
+                      style="cursor: pointer;">Next</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!patientsFound">
+          No patients found
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
